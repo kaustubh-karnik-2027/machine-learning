@@ -1,0 +1,36 @@
+artifact_path: xgb_crop_yield_model
+databricks_runtime: client.4.5
+flavors:
+  python_function:
+    data: model.xgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.12.3
+  xgboost:
+    code: null
+    data: model.xgb
+    model_class: xgboost.sklearn.XGBRegressor
+    model_format: xgb
+    xgb_version: 3.1.1
+is_signature_from_type_hint: false
+mlflow_version: 2.22.0
+model_size_bytes: 856453
+model_uuid: 970faf9612c4416595b0b4837fab465e
+prompts: null
+run_id: 6836ac29144b4ddda5870d9ac3ba35be
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "Year", "required": true}, {"type": "double",
+    "name": "average_rain_fall_mm_per_year", "required": true}, {"type": "double",
+    "name": "pesticides_tonnes", "required": true}, {"type": "double", "name": "avg_temp",
+    "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float32", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-10-28 16:12:53.342348'
